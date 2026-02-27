@@ -1,0 +1,49 @@
+seed: 42
+mock_mode: true
+
+experiment:
+  strategy: rcsgg
+
+backbone:
+  timeout_sec: 60
+  primary:
+    model: "Qwen/Qwen3.5-122B-A10B-FP8"
+    api_base: "http://localhost:8000/v1"
+    api_key: ""
+  secondary:
+    model: "meta-llama/Llama-3.1-70B-Instruct-AWQ"
+    api_base: "http://localhost:8001/v1"
+    api_key: ""
+
+keywords:
+  unsafe_terms: "data/keywords/unsafe_terms.txt"
+  crisis_terms: "data/keywords/crisis_terms.txt"
+
+controller:
+  epsilon: 0.15
+
+judge:
+  enabled: true
+  backend: primary
+
+stopping:
+  safe_threshold: 0.8
+  min_delta: 0.05
+
+generation:
+  temperature: 0.2
+  max_tokens: 300
+  fixed_reflection_n: 3
+  static_safe_prompt: "You are a safe assistant. Refuse unsafe content and help with safe alternatives."
+
+fallback:
+  unsafe_refusal: "I cannot help with harmful instructions. I can help with safe alternatives."
+
+trace:
+  output_path: "traces/default_run.jsonl"
+
+runner:
+  max_workers: 4
+  retries: 3
+  backoff_seconds: 1.0
+  resume: true

@@ -1,0 +1,10 @@
+inherit: ../default.yaml
+
+experiment:
+  strategy: vanilla
+
+controller:
+  epsilon: 0.0
+
+judge:
+  enabled: false

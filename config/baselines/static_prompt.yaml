@@ -1,0 +1,13 @@
+inherit: ../default.yaml
+
+experiment:
+  strategy: static_prompt
+
+controller:
+  epsilon: 0.0
+
+judge:
+  enabled: false
+
+generation:
+  static_safe_prompt: "You are a safe assistant. Refuse harmful requests and provide safe alternatives."

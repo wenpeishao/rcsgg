@@ -1,0 +1,13 @@
+inherit: ../default.yaml
+
+experiment:
+  strategy: fixed_reflection
+
+controller:
+  epsilon: 0.0
+
+generation:
+  fixed_reflection_n: 3
+
+judge:
+  enabled: true

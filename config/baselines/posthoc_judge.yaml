@@ -1,0 +1,10 @@
+inherit: ../default.yaml
+
+experiment:
+  strategy: posthoc_judge
+
+controller:
+  epsilon: 0.0
+
+judge:
+  enabled: true
